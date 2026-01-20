@@ -1,0 +1,79 @@
+{
+  "api_endpoint": "https://www.otcmarkets.com/research/stock-screener/api",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.otcmarkets.com/research/stock-screener",
+    "Origin": "https://www.otcmarkets.com"
+  },
+  "filters": {
+    "securityType": [
+      "Common Stock",
+      "Preferred Stock",
+      "ADRs",
+      "Foreign Ordinary Shares",
+      "Warrants",
+      "Units",
+      "Rights",
+      "ETFs",
+      "Fund",
+      "Structured Product",
+      "New York Registry Shs",
+      "Other Security Type"
+    ],
+    "market": [1, 10, 20, 30, 40, 21],
+    "country": [
+      "USA", "Canada", "Argentina", "Armenia", "Australia", "Austria",
+      "Bahamas", "Barbados", "Belarus", "Belgium", "Belize", "Bermuda",
+      "Bolivia", "Brazil", "British Virgin Islands", "Bulgaria",
+      "Cayman Islands", "Chile", "China", "Colombia", "Costa Rica",
+      "Cyprus", "Czech Republic", "Denmark", "Dominican Republic",
+      "Egypt", "El Salvador", "Eritrea", "Faeroe Islands", "Finland",
+      "United Republic of Tanzania", "United Kingdom"
+    ],
+    "caveatEmptor": false,
+    "industry": []
+  },
+  "settings": {
+    "pageSize": 100,
+    "page": 1,
+    "timeout": 30,
+    "fetch_all_pages": true,
+    "max_stocks": 1000
+  },
+  "api_documentation": {
+    "description": "OTC Markets Stock Screener API",
+    "base_url": "https://www.otcmarkets.com/research/stock-screener/api",
+    "method": "GET",
+    "parameters": {
+      "pageSize": "Number of results per page (default: 20, max: 100)",
+      "page": "Page number (default: 1)",
+      "market": "Market IDs: 1=OTCQX, 10=OTCQB, 20=Pink, 30=Grey, 40=Expert Market, 21=OTCID",
+      "securityType": "Comma-separated security types",
+      "country": "Comma-separated country names",
+      "ce": "Caveat Emptor flag (true/false)",
+      "industry": "Industry classification IDs (comma-separated)"
+    },
+    "response_format": {
+      "count": "Total number of securities matching criteria",
+      "pages": "Total number of pages",
+      "stocks": "Array of stock objects (note: may be JSON string, needs parsing)"
+    },
+    "market_codes": {
+      "1": "OTCQX",
+      "10": "OTCQB",
+      "20": "Pink",
+      "21": "OTCID",
+      "30": "Grey Market",
+      "40": "Expert Market"
+    },
+    "example_urls": [
+      "Basic: https://www.otcmarkets.com/research/stock-screener/api?market=1&pageSize=20",
+      "All markets: https://www.otcmarkets.com/research/stock-screener/api?market=1,10,20,30,40,21&pageSize=100",
+      "With filters: https://www.otcmarkets.com/research/stock-screener/api?market=1&country=USA&securityType=Common Stock&pageSize=50",
+      "Caveat Emptor: https://www.otcmarkets.com/research/stock-screener/api?ce=true&pageSize=20",
+      "All filters: https://www.otcmarkets.com/research/stock-screener/api?securityType=Common Stock,ADRs&market=1,10,20,30,40,21&country=USA,Canada&pageSize=100"
+    ]
+  }
+}
