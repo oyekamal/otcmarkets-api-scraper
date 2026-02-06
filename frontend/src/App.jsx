@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Filters from './components/Filters';
 import StocksTable from './components/StocksTable';
+import StockDetailModal from './components/StockDetailModal';
 import { fetchStocks } from './services/api';
 import './App.css';
 
@@ -13,6 +14,7 @@ function App() {
   const [currentFilters, setCurrentFilters] = useState({});
   const [stats, setStats] = useState({ count: 0, pages: 0 });
   const [currentApiPage, setCurrentApiPage] = useState(1);
+  const [selectedStock, setSelectedStock] = useState(null);
 
   // Load initial data on mount
   useEffect(() => {
@@ -228,9 +230,21 @@ function App() {
           )}
 
           {/* Stocks Table */}
-          <StocksTable stocks={searchedStocks} isLoading={isLoading} />
+          <StocksTable 
+            stocks={searchedStocks} 
+            isLoading={isLoading} 
+            onStockClick={(symbol) => setSelectedStock(symbol)}
+          />
         </main>
       </div>
+
+      {/* Stock Detail Modal */}
+      {selectedStock && (
+        <StockDetailModal 
+          symbol={selectedStock} 
+          onClose={() => setSelectedStock(null)} 
+        />
+      )}
     </div>
   );
 }

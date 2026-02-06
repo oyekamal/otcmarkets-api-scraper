@@ -4,6 +4,9 @@ import axios from 'axios';
 // The proxy is configured in vite.config.js to forward /api requests
 const API_BASE_URL = '/api';
 
+// Backend API server URL (for direct calls when proxy not available)
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000/api';
+
 /**
  * Fetches OTC stocks from the API with optional filters
  * @param {Object} filters - Filter options
@@ -121,6 +124,80 @@ export const fetchAllStocks = async (filters = {}, onProgress = null) => {
     return allStocks;
   } catch (error) {
     console.error('Error fetching all stocks:', error);
+    throw error;
+  }
+};
+
+/**
+ * Fetch detailed stock information
+ * @param {string} symbol - Stock ticker symbol
+ * @returns {Promise<Object>} Stock details
+ */
+export const fetchStockDetails = async (symbol) => {
+  try {
+    const response = await axios.get(`${BACKEND_URL}/stocks/${symbol}`);
+    return response.data;
+  } catch (error) {
+    console.error(`Error fetching details for ${symbol}:`, error);
+    throw error;
+  }
+};
+
+/**
+ * Fetch SEC filings for a stock
+ * @param {string} symbol - Stock ticker symbol
+ * @returns {Promise<Object>} Filing data
+ */
+export const fetchStockFilings = async (symbol) => {
+  try {
+    const response = await axios.get(`${BACKEND_URL}/stocks/${symbol}/filings`);
+    return response.data;
+  } catch (error) {
+    console.error(`Error fetching filings for ${symbol}:`, error);
+    throw error;
+  }
+};
+
+/**
+ * Fetch debt analysis for a stock
+ * @param {string} symbol - Stock ticker symbol
+ * @returns {Promise<Object>} Debt analysis data
+ */
+export const fetchDebtAnalysis = async (symbol) => {
+  try {
+    const response = await axios.get(`${BACKEND_URL}/stocks/${symbol}/debt`);
+    return response.data;
+  } catch (error) {
+    console.error(`Error fetching debt analysis for ${symbol}:`, error);
+    throw error;
+  }
+};
+
+/**
+ * Refresh SEC data for a stock
+ * @param {string} symbol - Stock ticker symbol
+ * @returns {Promise<Object>} Refresh result
+ */
+export const refreshStockData = async (symbol) => {
+  try {
+    const response = await axios.post(`${BACKEND_URL}/stocks/${symbol}/refresh`);
+    return response.data;
+  } catch (error) {
+    console.error(`Error refreshing data for ${symbol}:`, error);
+    throw error;
+  }
+};
+
+/**
+ * Get API statistics
+ * @returns {Promise<Object>} Statistics
+ */
+export const fetchStats = async () => {
+  try {
+    const response = await axios.get(`${BACKEND_URL}/stats`);
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching stats:', error);
     throw error;
   }
 };

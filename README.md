@@ -1,6 +1,21 @@
-# OTC Markets Stock Scraper
+# OTC Markets Stock Scraper with SEC Filings & Debt Analysis
 
-A Python scraper to fetch stock data from OTC Markets with support for multiple filters (markets, security types, countries, etc.) and multiple export formats (CSV, JSON, SQLite).
+A comprehensive Python scraper and React dashboard to fetch OTC stock data with **integrated SEC filings analysis and debt tracking**. View convertible debt, maturity dates, and risk assessments for any OTC stock with a single click!
+
+## 🌟 New Features
+
+### 🔥 SEC Filings Integration
+- **Automatic SEC data fetching** from official EDGAR API
+- **Debt analysis** with risk assessment (LOW, MEDIUM, HIGH, CRITICAL)
+- **Maturity tracking** - See when debt is due
+- **Interactive modal** - Click any ticker to view detailed debt information
+- **No web scraping** - Uses official SEC APIs (legal & reliable)
+
+### 💡 Smart Debt Detection
+- Identifies convertible notes and maturity dates
+- Calculates debt-to-market-cap ratios
+- Flags high-risk debt situations
+- Links directly to original SEC filings
 
 ## 🚀 Quick Start
 
@@ -8,15 +23,27 @@ A Python scraper to fetch stock data from OTC Markets with support for multiple 
 # Install dependencies
 pip install -r requirements.txt
 
-# Run the scraper with default settings (top 20 stocks)
-python3 otc_advanced_scraper.py
+# Scrape OTC stocks and enrich with SEC data
+python3 otc_advanced_scraper.py --enrich-sec --limit 10
 
-# Or fetch all stocks (paginated)
-python3 otc_advanced_scraper.py --fetch-all
+# Analyze debt
+python3 debt_analyzer.py --all
 
-# Setup daily automation
-./setup_cron.sh
+# Start API server
+python3 api_server.py
+
+# In new terminal: Start frontend
+cd frontend && npm install && npm run dev
+
+# Open http://localhost:3000 and click any ticker!
 ```
+
+## 📖 Documentation
+
+- **[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)** - Complete technical architecture
+- **[DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)** - Step-by-step setup guide
+- **[SUMMARY.md](SUMMARY.md)** - Feature overview and quick reference
+- **[API_DOCUMENTATION.md](API_DOCUMENTATION.md)** - OTC Markets API reference
 
 ## 📋 Features
 

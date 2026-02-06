@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { TABLE_COLUMNS } from '../utils/constants';
 
-const StocksTable = ({ stocks, isLoading }) => {
+const StocksTable = ({ stocks, isLoading, onStockClick }) => {
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 50;
@@ -126,7 +126,9 @@ const StocksTable = ({ stocks, isLoading }) => {
                 {TABLE_COLUMNS.map(column => (
                   <td
                     key={column.key}
-                    className={getCellClass(stock[column.key], column.format)}
+                    className={`${getCellClass(stock[column.key], column.format)} ${column.key === 'symbol' ? 'clickable-symbol' : ''}`}
+                    onClick={column.key === 'symbol' ? () => onStockClick && onStockClick(stock.symbol) : undefined}
+                    style={column.key === 'symbol' ? { cursor: 'pointer', color: '#3b82f6', fontWeight: '600' } : {}}
                   >
                     {formatValue(stock[column.key], column.format)}
                   </td>

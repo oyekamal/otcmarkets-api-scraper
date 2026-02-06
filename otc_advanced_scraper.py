@@ -320,6 +320,14 @@ class OTCMarketsAdvancedScraper:
 
 def main():
     """Main function to run the scraper"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(description='OTC Markets Stock Scraper')
+    parser.add_argument('--enrich-sec', action='store_true', help='Enrich stocks with SEC data after scraping')
+    parser.add_argument('--limit', type=int, default=10, help='Limit SEC enrichment to N stocks')
+    
+    args = parser.parse_args()
+    
     scraper = OTCMarketsAdvancedScraper()
     
     print("="*80)
@@ -346,6 +354,30 @@ def main():
         scraper.save_to_sqlite(stocks, "otc_stocks.db")
         
         logger.info("Scraping completed successfully!")
+        
+        # Optional: Enrich with SEC data
+        if args.enrich_sec:
+            print("\n" + "="*80)
+            print("Enriching with SEC Filing Data")
+            print("="*80 + "\n")
+            
+            try:
+                from sec_edgar_scraper import SECEdgarScraper
+                from debt_analyzer import DebtAnalyzer
+                
+                sec_scraper = SECEdgarScraper()
+                analyzer = DebtAnalyzer()
+                
+                # Enrich limited number of stocks
+                sec_scraper.enrich_all_stocks(limit=args.limit)
+                
+                # Analyze debt for enriched stocks
+                print("\nAnalyzing debt...")
+                analyzer.analyze_all_stocks()
+                
+                logger.info("SEC enrichment completed!")
+            except Exception as e:
+                logger.error(f"Error during SEC enrichment: {e}")
     else:
         logger.error("Failed to fetch stocks")
 
